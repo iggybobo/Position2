@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pl">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link href="/styles/arkusz_zerujacy_meyera.css" rel="stylesheet">
+        <link href="/styles/style.css" rel="stylesheet">
+        <title>Position</title>
+    </head>
+    <body>
+        <header>Position</header>
+        <main>
+            <ul>
+                <h2>menu</h2>
+                <li><a href="#Ogolne-wyjasnienie">Ogólne wyjaśnienie</a></li>
+                <li><a href="#Static">Static</a></li>
+                <li><a href="#Relative">Relative</a></li>
+                <li><a href="#Absolute">Absolute</a></li>
+                <li><a href="#Fixed">Fixed</a></li>
+                <li><a href="#Sticky">Sticky</a></li>
+                <li><a href="#Aspekty-pozycjonowania">Aspekty pozycjonowania</a></li>
+                <li><a href="#Porownanie-wartosci-position">Porównanie wartości position</a></li>
+            </ul>
+
+            <h2>Ogolne wyjasnienie</h2>
+            <p id="Ogolne-wyjasnienie" class="target-center">Właściwość <code>position</code> w CSS całkowicie zmienia sposób, w jaki element jest umieszczany na stronie. Kontroluje, czy element pozostaje w normalnym przepływie dokumentu, czy może być przesuwany za pomocą właściwości <code>top</code>, <code>right</code>, <code>bottom</code>, <code>left</code> oraz <code>z-index</code>. Najważniejsze jest zrozumienie document flow – domyślnego układu, gdzie bloki układają się pionowo, a elementy inline poziomo. Właściwość <code>position</code> może ten przepływ całkowicie ominąć. Offsety jak <code>top: 10px</code> działają tylko wtedy, gdy <code>position</code> nie jest <code>static</code>. Każdy pozycjonowany element odnosi się do najbliższego pozycjonowanego rodzica – jeśli go nie ma, punktem odniesienia staje się viewport, czyli okno przeglądarki. Właściwości <code>z-index</code> kontroluje warstwowość, ustawiając kolejność nakładania się elementów. Pozycjonowane elementy poza <code>static</code> są wyjmowane z normalnego przepływu, co oznacza, że nie zajmują miejsca w layout – inne elementy po prostu przesuwają się na ich miejsce. To tworzy często zaskakujące efekty, jak "dziury" w układzie lub nakładające się warstwy.</p>
+
+            <h2>Static</h2>
+            <p id="Static" class="target-center">Domyślną wartością jest static. Element z takim pozycjonowaniem znajduje się w normalnym przepływie dokumentu, czyli pojawia się dokładnie w takim miejscu, w jakim wynika to z kolejności w kodzie HTML. W przypadku position: static właściwości <code>top</code>, <code>right</code>, <code>bottom</code> i <code>left</code> nie działają. Element zajmuje przestrzeń zgodnie ze swoim typem (np. element blokowy zwykle zajmuje całą dostępną szerokość), a jego wysokość dopasowuje się do ilości zawartości. Element statyczny wpływa na pozostałe elementy – kolejne elementy ustawiają się pod nim.</p>
+
+            <h2>Relative</h2>
+            <p id="Relative" class="target-center">Wartość relative oznacza, że element nadal pozostaje w normalnym przepływie dokumentu, ale można go przesuwać za pomocą właściwości <code>top</code>, <code>right</code>, <code>bottom</code> i <code>left</code>. Przesunięcie odbywa się względem jego pierwotnego położenia. Co ważne, mimo że element wizualnie zmienia swoje miejsce, nadal „rezerwuje” swoją pierwotną przestrzeń w układzie strony. Oznacza to, że inne elementy zachowują się tak, jakby ten element nie został przesunięty – może więc powstać widoczna luka.</p>
+
+
+            <h2>Absolute</h2>
+            <p id="Absolute" class="target-center">W przypadku absolute element zostaje wyjęty z normalnego przepływu dokumentu. Oznacza to, że przestaje wpływać na położenie innych elementów – kolejne elementy zachowują się tak, jakby go nie było. Pozycjonowanie odbywa się względem najbliższego przodka, który ma ustawione position inne niż static (najczęściej relative). Jeśli taki przodek nie istnieje, element pozycjonowany jest względem całej strony (czyli dokumentu). Właściwości <code>top</code>, <code>right</code>, <code>bottom</code> i <code>left</code> działają i określają odległość od odpowiednich krawędzi elementu odniesienia.</p>
+
+            <h2>Fixed</h2>
+            <p id="Fixed" class="target-center">Wartość fixed działa podobnie do absolute, ponieważ element również zostaje wyjęty z normalnego przepływu dokumentu i nie wpływa na inne elementy. Różnica polega na tym, że element z position: fixed jest zawsze pozycjonowany względem okna przeglądarki, a nie względem rodzica. Oznacza to, że pozostaje on w tym samym miejscu nawet podczas przewijania strony. Dzięki temu często wykorzystuje się tę wartość do tworzenia przyklejonych nagłówków, menu lub przycisków powrotu na górę strony.</p>
+
+            <h2>Sticky</h2>
+            <p id="Sticky" class="target-center">Ostatnią wartością jest sticky. Jest to połączenie zachowania relative i fixed. Element z position: sticky początkowo zachowuje się jak element relatywny i znajduje się w normalnym przepływie dokumentu. Jednak gdy podczas przewijania strony osiągnie określoną wartość (np. top: 0), zaczyna zachowywać się jak element o pozycji fixed i „przykleja się” do wskazanej krawędzi. Po przekroczeniu obszaru swojego kontenera może wrócić do normalnego zachowania. Aby sticky działało poprawnie, konieczne jest określenie przynajmniej jednej z właściwości: <code>top</code>, <code>right</code>, <code>bottom</code> i <code>left</code>.</p>
+
+            <h2>Aspekty pozycjonowania</h2>
+            <p id="Aspekty-pozycjonowania" class="target-center">Każdy element z position różnym od static tworzy stacking context – nową warstwę układu, gdzie z-index działa lokalnie. Kolejność warstw to najpierw elementy z-index: auto, potem dodatnie wartości, potem ujemne, przy czym późniejsze rodzeństwo wygrywa z wcześniejszymi. Połączenie z transform tworzy dodatkowy context nawet dla static. W flexbox lub grid absolute wyjmuję element z siatki, więc trzeba planować layout ostrożnie. Floaty mają niższą priorytet niż position i lepiej ich unikać w nowoczesnych projektach.</p>
+
+
+            <h2>Porownanie wartosci position</h2>
+            <table id="Porownanie-wartosci-position" class="target-center">
+                <tr>
+                    <th>Wartość</th>
+                    <th>Normalny przepływ</th>
+                    <th>Wpływ na inne elementy</th>
+                    <th>Działa top/left/right/bottom</th>
+                    <th>Względem czego pozycjonuje</th>
+                </tr>
+                <tr>
+                    <td>static</td>
+                    <td>Tak</td>
+                    <td>Tak</td>
+                    <td>Nie działa</td>
+                    <td>— (pozycja wynikająca z kodu HTML)</td> 
+                </tr>
+                <tr>
+                    <td>relative</td>
+                    <td>Tak</td>
+                    <td>Tak</td>
+                    <td>Tak</td>
+                    <td>Względem swojej pierwotnej pozycji</td> 
+                </tr>
+                <tr>
+                    <td>absolute</td>
+                    <td>Nie</td>
+                    <td>Nie</td>
+                    <td>Tak</td>
+                    <td>Względem najbliższego przodka z position: relative/absolute/fixed/sticky, a jeśli brak – względem strony</td>
+                </tr>
+                <tr>
+                    <td>fixed</td>
+                    <td>Nie</td>
+                    <td>Nie</td>
+                    <td>Tak</td>
+                    <td>Względem okna przeglądarki (viewport)</td>
+                </tr>
+                <tr>
+                    <td>sticky</td>
+                    <td>Tak (do momentu „przyklejenia”)</td>
+                    <td>Tak </td>
+                    <td>Tak</td>
+                    <td>Względem najbliższego scrollowanego kontenera</td>
+                </tr>
+            </table>
+        </main>
+        <footer><p>made by Igor Kutrzeba IP</p></footer>
+    </body>
+</html>
